@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Translation History</h2>
+
+{% if rows %}
+<table>
+    <thead>
+        <tr>
+            <th>Original File</th>
+            <th>Translated File</th>
+            <th>Timestamp</th>
+            <th>Download</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for original, translated, timestamp in rows %}
+        <tr>
+            <td>{{ original }}</td>
+            <td>{{ translated }}</td>
+            <td>{{ timestamp }}</td>
+            <td>
+                <a class="btn" href="{{ url_for('download', folder='uploads', filename=original) }}">Original</a>
+                <a class="btn" href="{{ url_for('download', folder='translated', filename=translated) }}">Translated</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No history found.</p>
+{% endif %}
+
+{% endblock %}
